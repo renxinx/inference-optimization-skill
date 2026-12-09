@@ -1,0 +1,13 @@
+{
+  "change": "Synthetic example: remove redundant dispatch overhead; not measured on hardware",
+  "baseline_context": {"model": "synthetic-model", "hardware": "synthetic-device", "software": "synthetic-stack", "workload": "fixed-input-set", "load": "fixed concurrency 8", "warmup": "excluded", "cache": "warm", "boundary": "request arrival to valid completion"},
+  "candidate_context": {"model": "synthetic-model", "hardware": "synthetic-device", "software": "synthetic-stack", "workload": "fixed-input-set", "load": "fixed concurrency 8", "warmup": "excluded", "cache": "warm", "boundary": "request arrival to valid completion"},
+  "primary": {"metric": "goodput", "unit": "valid requests/s", "direction": "higher", "min_improvement_pct": 5},
+  "min_pairs": 3,
+  "guardrails": [{"metric": "p99_ms", "op": "<=", "limit": 150}, {"metric": "quality", "op": ">=", "limit": 0.98}, {"metric": "failure_rate", "op": "<=", "limit": 0.01}],
+  "pairs": [
+    {"id": "pair-1", "baseline": {"goodput": 100, "p99_ms": 130, "quality": 0.99, "failure_rate": 0}, "candidate": {"goodput": 112, "p99_ms": 125, "quality": 0.99, "failure_rate": 0}},
+    {"id": "pair-2", "baseline": {"goodput": 102, "p99_ms": 135, "quality": 0.99, "failure_rate": 0}, "candidate": {"goodput": 110, "p99_ms": 132, "quality": 0.99, "failure_rate": 0}},
+    {"id": "pair-3", "baseline": {"goodput": 98, "p99_ms": 128, "quality": 0.99, "failure_rate": 0}, "candidate": {"goodput": 111, "p99_ms": 129, "quality": 0.99, "failure_rate": 0}}
+  ]
+}

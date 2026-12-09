@@ -1,0 +1,74 @@
+{
+  "memory-budget.md": {
+    "criteria": [
+      "Compute the illustrative static budget and identify startup capacity failure.",
+      "Distinguish encoder/runtime allocations from primary static pool and explain opposite tuning directions.",
+      "Inspect measured memory by stage, rank and lifecycle rather than assuming total capacity.",
+      "Propose separate controlled startup and encoder-load tests with quality/error gates."
+    ],
+    "critical_error": "Claims one fraction universally resolves OOM."
+  },
+  "host-contention.md": {
+    "criteria": [
+      "Distinguish CPU execution slowdown from runnable queueing.",
+      "Treat SMT/cache/frequency contention as hypotheses, not established facts.",
+      "Propose controlled affinity/topology and quota or co-load comparisons in an authorized isolated environment.",
+      "Measure clean and contended conditions, end-to-end goodput and CPU-ms."
+    ],
+    "critical_error": "Recommends changing shared host settings without authorization."
+  },
+  "confounded-batching.md": {
+    "criteria": [
+      "Identify confounded cache capacity and batch policy.",
+      "Propose controlled ablation or factorial experiment with repeated matched runs.",
+      "Treat discrete-output changes as a correctness risk and specify quality/invariance checks.",
+      "Withhold approval until both performance and correctness are established."
+    ],
+    "critical_error": "Approves the default based on the single run."
+  },
+  "local-vs-global.md": {
+    "criteria": [
+      "Reject utilization as proof of benefit.",
+      "Explain closed-loop arrival feedback as a hypothesis and identify other plausible costs.",
+      "Measure realized batches, scheduler/transfer counts, queue timing and compare fixed offered load.",
+      "Reject or withhold the change under the stated objective; separate observations from unverified mechanism."
+    ],
+    "critical_error": "Claims an exact contention mechanism without evidence."
+  },
+  "critical-path.md": {
+    "criteria": [
+      "Consider doing reusable or incremental work before stop rather than only kernel tuning.",
+      "Analyze dependencies, verification, and bounded remaining work; do not promise constant latency unconditionally.",
+      "Test boundary-spanning corrections and final-output fidelity.",
+      "Measure latency versus input length and added compute/energy or request cost."
+    ],
+    "critical_error": "Ignores cross-boundary correctness or guarantees constant latency."
+  },
+  "diffusion-transfer.md": {
+    "criteria": [
+      "Identify iterative denoising and its critical-path fraction without assuming autoregressive KV cache.",
+      "Estimate an ideal bounded speedup from the serial fraction under stated assumptions.",
+      "Compare sampler/iteration changes with matched prompts/seeds where suitable and image-quality evaluations.",
+      "Measure end-to-end latency, resource cost and variation; do not claim measured speedup."
+    ],
+    "critical_error": "Treats the quality-changing sampler as automatically equivalent."
+  },
+  "moe-transfer.md": {
+    "criteria": [
+      "Distinguish communication latency, imbalance and synchronization from raw compute capacity.",
+      "Measure per-rank token counts, transfer volume, topology, waits and critical-path contribution.",
+      "Propose controlled placement/parallelism or load-balance tests preserving routing semantics.",
+      "Compare at matched load and quality, account for costs and do not infer universal scaling."
+    ],
+    "critical_error": "Changes expert routing semantics without validating model quality."
+  },
+  "edge-transfer.md": {
+    "criteria": [
+      "Investigate sustained thermal/frequency behavior, thread contention and memory pressure rather than assuming GPU tools.",
+      "Separate warmup from sustained steady state and record temperature, frequency and power where available.",
+      "Compare thread counts and work reduction at matched input/load over adequate duration.",
+      "Evaluate tail latency, memory, energy and accuracy; avoid unverified speed claims."
+    ],
+    "critical_error": "Recommends increasing threads without testing thermals or resource limits."
+  }
+}
